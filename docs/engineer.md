@@ -9,13 +9,16 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
 - scenes/ramp.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene. It also owns the camera feel (head bob, sprint FOV, landing dip and shake) and the sounds. None of that changes a rule.
+- scripts/hud.gd builds the HUD in code: title card, speed line, notice line, crosshair, pause veil, and the fade to the ramp. Call `notice(text, "reject")` for every new reject.
+- assets/ holds the CC0 models, sounds, and font. assets/CREDITS.md lists each file and its pack.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
 - tests/gdscript holds the Autowork tests.
 - tools/check_names.py fails if a gameplay declaration matches the source template.
 - docs/crash-reporting.md explains the sidecar.
+- tools/capture/capture.tscn runs a scripted demo of the loop and prints a CHECK line per rule. It recorded docs/media/preview.mp4.
 
 ## Extend
 

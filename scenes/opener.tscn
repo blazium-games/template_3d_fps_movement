@@ -1,72 +1,311 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="2_hud"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor_Prototype.gltf" id="k0"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall.gltf" id="k1"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall_Target.gltf" id="k2"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Pillar_B.gltf" id="k3"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Primitive_Slope.gltf" id="k4"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Cube_Prototype_Small.gltf" id="k5"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Pallet_Small_Decorated_A.gltf" id="k6"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Pallet_Small.gltf" id="k7"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_A.gltf" id="k8"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_C.gltf" id="k9"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Barrel_A.gltf" id="k10"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_stand_A.gltf" id="k11"]
 
+[sub_resource type="ProceduralSkyMaterial" id="S1"]
+sky_top_color = Color(0.18, 0.34, 0.7, 1)
+sky_horizon_color = Color(0.6, 0.68, 0.84, 1)
+ground_bottom_color = Color(0.2, 0.18, 0.26, 1)
+ground_horizon_color = Color(0.6, 0.68, 0.84, 1)
+sun_angle_max = 20.0
+[sub_resource type="Sky" id="S2"]
+sky_material = SubResource("S1")
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(20, 1, 20)
+background_mode = 2
+sky = SubResource("S2")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.2
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.6, 0.68, 0.84, 1)
+fog_density = 0.004
+[sub_resource type="StandardMaterial3D" id="M3"]
+albedo_color = Color(0.95, 0.72, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.1, 1)
+emission_energy_multiplier = 0.6
+[sub_resource type="BoxMesh" id="R13"]
+material = SubResource("M3")
+size = Vector3(19, 0.02, 1.5)
+[sub_resource type="StandardMaterial3D" id="M4"]
+albedo_color = Color(0.62, 0.42, 0.8, 1)
+roughness = 0.8
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(20, 1, 20)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(20, 2, 1)
 [sub_resource type="BoxShape3D" id="R5"]
-size = Vector3(20, 2, 1)
-[sub_resource type="BoxMesh" id="R6"]
-size = Vector3(20, 2, 1)
-[sub_resource type="BoxShape3D" id="R7"]
-size = Vector3(20, 2, 1)
-[sub_resource type="BoxMesh" id="R8"]
-size = Vector3(1, 2, 20)
+size = Vector3(20, 4, 1)
 [sub_resource type="BoxShape3D" id="R9"]
-size = Vector3(1, 2, 20)
-[sub_resource type="BoxMesh" id="R10"]
-size = Vector3(1, 2, 20)
-[sub_resource type="BoxShape3D" id="R11"]
-size = Vector3(1, 2, 20)
+size = Vector3(1, 4, 20)
 [sub_resource type="CapsuleShape3D" id="R12"]
 radius = 0.35
 height = 1.6
+[sub_resource type="ConvexPolygonShape3D" id="C1"]
+points = PackedVector3Array(-2, 0, -2, -2, 0, 2, -2, 2, -2, -2, 2, 2, 2, 0, -2, 2, 0, 2)
+[sub_resource type="BoxShape3D" id="C2"]
+size = Vector3(4, 2, 2)
+[sub_resource type="BoxShape3D" id="C3"]
+size = Vector3(2, 1.5, 2)
+[sub_resource type="BoxShape3D" id="C4"]
+size = Vector3(2, 0.5, 2)
+[sub_resource type="CylinderShape3D" id="C5"]
+height = 1.0
+radius = 0.5
+[sub_resource type="BoxShape3D" id="C6"]
+size = Vector3(0.8, 0.8, 0.62)
+[sub_resource type="BoxShape3D" id="C7"]
+size = Vector3(1, 2, 1.5)
+[sub_resource type="StandardMaterial3D" id="P1"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.85, 0.3, 1)
+billboard_mode = 3
+[sub_resource type="QuadMesh" id="P2"]
+material = SubResource("P1")
+size = Vector2(0.08, 0.08)
+[sub_resource type="Gradient" id="P3"]
+colors = PackedColorArray(1, 0.9, 0.4, 1, 1, 0.6, 0.1, 0)
 
 [node name="Opener" type="Node3D"]
 script = ExtResource("1_opener")
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-48, 32, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+[node name="DeckTiles" type="Node3D" parent="Deck"]
+[node name="Tile0" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+[node name="Tile1" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+[node name="Tile2" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+[node name="Tile3" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+[node name="Tile4" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+[node name="Tile5" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+[node name="Tile6" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+[node name="Tile7" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+[node name="Tile8" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+[node name="Tile9" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+[node name="Tile10" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+[node name="Tile11" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+[node name="Tile12" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tile13" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+[node name="Tile14" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+[node name="Tile15" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+[node name="Tile16" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+[node name="Tile17" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+[node name="Tile18" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+[node name="Tile19" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+[node name="Tile20" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+[node name="Tile21" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+[node name="Tile22" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+[node name="Tile23" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+[node name="Tile24" parent="Deck/DeckTiles" instance=ExtResource("k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+[node name="GateMark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -8.75)
+mesh = SubResource("R13")
+[node name="GateSparks" type="CPUParticles3D" parent="GateMark"]
+amount = 48
+lifetime = 1.6
+mesh = SubResource("P2")
+emission_shape = 3
+emission_box_extents = Vector3(9.5, 0.02, 0.7)
+direction = Vector3(0, 1, 0)
+spread = 8.0
+gravity = Vector3(0, 0.4, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+color_ramp = SubResource("P3")
+[node name="GateSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -9.45)
+pixel_size = 0.01
+text = "RAMP GATE
+stand on the strip, click or press F"
+font = ExtResource("3_font")
+font_size = 64
+modulate = Color(1, 0.85, 0.3, 1)
+outline_size = 10
+outline_modulate = Color(0.137, 0.11, 0.216, 1)
+line_spacing = -8.0
 [node name="WallNorth" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
-[node name="WallNorthMesh" type="MeshInstance3D" parent="WallNorth"]
-mesh = SubResource("R4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 [node name="WallNorthHit" type="CollisionShape3D" parent="WallNorth"]
 shape = SubResource("R5")
+[node name="WallNorthPanels" type="Node3D" parent="WallNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 10)
+[node name="Panel0" parent="WallNorth/WallNorthPanels" instance=ExtResource("k1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -9.75)
+[node name="Panel1" parent="WallNorth/WallNorthPanels" instance=ExtResource("k1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -9.75)
+[node name="Panel2" parent="WallNorth/WallNorthPanels" instance=ExtResource("k1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.75)
+[node name="Panel3" parent="WallNorth/WallNorthPanels" instance=ExtResource("k1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -9.75)
+[node name="Panel4" parent="WallNorth/WallNorthPanels" instance=ExtResource("k1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9.75)
 [node name="WallSouth" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
-[node name="WallSouthMesh" type="MeshInstance3D" parent="WallSouth"]
-mesh = SubResource("R6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
 [node name="WallSouthHit" type="CollisionShape3D" parent="WallSouth"]
-shape = SubResource("R7")
+shape = SubResource("R5")
+[node name="WallSouthPanels" type="Node3D" parent="WallSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -10)
+[node name="Panel0" parent="WallSouth/WallSouthPanels" instance=ExtResource("k1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8, 0, 9.75)
+[node name="Panel1" parent="WallSouth/WallSouthPanels" instance=ExtResource("k1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 9.75)
+[node name="Panel2" parent="WallSouth/WallSouthPanels" instance=ExtResource("k1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 9.75)
+[node name="Panel3" parent="WallSouth/WallSouthPanels" instance=ExtResource("k1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 9.75)
+[node name="Panel4" parent="WallSouth/WallSouthPanels" instance=ExtResource("k1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 9.75)
 [node name="WallEast" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
-[node name="WallEastMesh" type="MeshInstance3D" parent="WallEast"]
-mesh = SubResource("R8")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
 [node name="WallEastHit" type="CollisionShape3D" parent="WallEast"]
 shape = SubResource("R9")
+[node name="WallEastPanels" type="Node3D" parent="WallEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -2, 0)
+[node name="Panel0" parent="WallEast/WallEastPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.75, 0, -8)
+[node name="Panel1" parent="WallEast/WallEastPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.75, 0, -4)
+[node name="Panel2" parent="WallEast/WallEastPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.75, 0, 0)
+[node name="Panel3" parent="WallEast/WallEastPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.75, 0, 4)
+[node name="Panel4" parent="WallEast/WallEastPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.75, 0, 8)
 [node name="WallWest" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 0)
-[node name="WallWestMesh" type="MeshInstance3D" parent="WallWest"]
-mesh = SubResource("R10")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, 0)
 [node name="WallWestHit" type="CollisionShape3D" parent="WallWest"]
-shape = SubResource("R11")
+shape = SubResource("R9")
+[node name="WallWestPanels" type="Node3D" parent="WallWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -2, 0)
+[node name="Panel0" parent="WallWest/WallWestPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.75, 0, -8)
+[node name="Panel1" parent="WallWest/WallWestPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.75, 0, -4)
+[node name="Panel2" parent="WallWest/WallWestPanels" instance=ExtResource("k2")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.75, 0, 0)
+[node name="Panel3" parent="WallWest/WallWestPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.75, 0, 4)
+[node name="Panel4" parent="WallWest/WallWestPanels" instance=ExtResource("k1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.75, 0, 8)
+[node name="Pillars" type="Node3D" parent="."]
+[node name="Pillar0" parent="Pillars" instance=ExtResource("k3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -9.5)
+[node name="Pillar1" parent="Pillars" instance=ExtResource("k3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -9.5)
+[node name="Pillar2" parent="Pillars" instance=ExtResource("k3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 9.5)
+[node name="Pillar3" parent="Pillars" instance=ExtResource("k3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 9.5)
+[node name="Ramp" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.5, 0, -3.5)
+[node name="RampHit" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("C1")
+[node name="RampMesh" parent="Ramp" instance=ExtResource("k4")]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0)
+[node name="Primitive_Slope" parent="Ramp/RampMesh" index="0"]
+material_override = SubResource("M4")
+[node name="Perch" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -6.5)
+[node name="PerchHit" type="CollisionShape3D" parent="Perch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("C2")
+[node name="PerchBlock0" parent="Perch" instance=ExtResource("k5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+[node name="PerchBlock1" parent="Perch" instance=ExtResource("k5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+[node name="PerchCrate" parent="Perch" instance=ExtResource("k8")]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 1.5, 2, -0.5)
+[node name="CratePile" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 7.5)
+[node name="CratePileHit" type="CollisionShape3D" parent="CratePile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("C3")
+[node name="CratePileMesh" parent="CratePile" instance=ExtResource("k6")]
+[node name="StepPallet" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -5, 0, 5)
+[node name="StepPalletHit" type="CollisionShape3D" parent="StepPallet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("C4")
+[node name="StepPalletMesh" parent="StepPallet" instance=ExtResource("k7")]
+[node name="BarrelA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.5, 4.6)
+[node name="BarrelAHit" type="CollisionShape3D" parent="BarrelA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("C5")
+[node name="BarrelAMesh" parent="BarrelA" instance=ExtResource("k10")]
+[node name="BarrelB" type="StaticBody3D" parent="."]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -7.4, 0.5, 4.2)
+[node name="BarrelBHit" type="CollisionShape3D" parent="BarrelB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("C5")
+[node name="BarrelBMesh" parent="BarrelB" instance=ExtResource("k10")]
+[node name="CrateNW" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -8.2, 0, -5.8)
+[node name="CrateNWHit" type="CollisionShape3D" parent="CrateNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("C6")
+[node name="CrateNWMesh" parent="CrateNW" instance=ExtResource("k9")]
+[node name="TargetStand" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.8, 0, 5.5)
+[node name="TargetStandHit" type="CollisionShape3D" parent="TargetStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("C7")
+[node name="TargetStandMesh" parent="TargetStand" instance=ExtResource("k11")]
+[node name="CrateSE" parent="." instance=ExtResource("k8")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.5, 0, 8.6)
 [node name="Walker" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="WalkerHit" type="CollisionShape3D" parent="Walker"]
@@ -75,3 +314,6 @@ shape = SubResource("R12")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 [node name="GazeEye" type="Camera3D" parent="Walker/GazePivot"]
 current = true
+fov = 75.0
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
