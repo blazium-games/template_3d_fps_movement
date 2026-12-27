@@ -32,18 +32,25 @@ var footfalls := 0
 var voices := {}
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud.notice("Walk to the yellow strip by the north wall")
 
 func _process(_delta: float) -> void:
 	if get_tree().paused:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		rules.release_gaze()
-	elif Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not leaving:
+	elif not OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not leaving:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not rules.gaze_accepted(gaze):
 		push_error("Gaze amount is outside the accepted range.")
 	_pulse_gate()
+
+func _input(event: InputEvent) -> void:
+	# Browsers accept pointer lock only during a user gesture.
+	if OS.has_feature("web") and not get_tree().paused and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
